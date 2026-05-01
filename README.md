@@ -1,3 +1,31 @@
+I used this same prompt in chatgpt, which had context, and copilot which had NO context. This copilot what it created. Actually amazing.
+"design a Go service that would be used by Telesat's "Station and control" application team"
+
+chatgpt: 
+What the service does
+Ingest telemetry from ground stations (status, metrics, events)
+Accept control commands (e.g., schedule contact, change config)
+Process asynchronously (validation, routing, retries)
+Store + expose data for operators and other services
+
+Stations / Devices
+        ↓ (MQTT/HTTP)
+     Ingestion (Go)
+        ↓
+   Message Queue (Kafka/NATS)
+        ↓
+  Workers (Go goroutines)
+        ↓
+ Storage (Time-series + SQL)
+        ↓
+   API (HTTP/JSON + gRPC)
+        ↓
+ Station & Control UI / other services
+
+
+Worker pool (concurrency)
+
+this is co-pilot's documentation: amazing too.
 # Station Control Service
 
 A Go-based microservice for managing and controlling satellite ground stations for Telesat's Station and Control application team.
