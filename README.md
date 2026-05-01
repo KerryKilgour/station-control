@@ -122,6 +122,8 @@ station-control/
 - JWT-based authentication
 - Password hashing with bcrypt
 - Role-based access control (admin, operator, user)
+- Telemetry ingestion and status updates for ground stations
+- Command queue processing for event-driven execution
 
 ## Monitoring
 
@@ -132,7 +134,7 @@ station-control/
 ## Future Enhancements
 
 - Real-time WebSocket connections for station status updates
-- Command queuing and scheduling
+- Command queue processing with distributed workers
 - Integration with satellite telemetry systems
 - API rate limiting
 - Comprehensive testing suite

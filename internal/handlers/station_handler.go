@@ -12,12 +12,13 @@ import (
 
 // StationHandler handles station HTTP requests
 type StationHandler struct {
-	stationService *services.StationService
+	stationService   *services.StationService
+	commandProcessor *services.CommandProcessor
 }
 
 // NewStationHandler creates a new StationHandler
-func NewStationHandler(stationService *services.StationService) *StationHandler {
-	return &StationHandler{stationService: stationService}
+func NewStationHandler(stationService *services.StationService, commandProcessor *services.CommandProcessor) *StationHandler {
+	return &StationHandler{stationService: stationService, commandProcessor: commandProcessor}
 }
 
 // GetStations retrieves all stations
@@ -172,6 +173,8 @@ func (h *StationHandler) SendCommand(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
+
+	h.commandProcessor.EnqueueCommand(command)
 
 	c.JSON(http.StatusCreated, command)
 }
